@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוסף שרף — הזמר האלוף מופיע בפעם הראשונה בכוכב הבא! 🌟🎤</title>
+    <!-- טעינת Tailwind CSS לעיצוב רספונסיבי מהיר ומדויק -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופנים עבריים חגיגיים ובולטים -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #FFD700;
+            --neon-pink: #FF2A85;
+            --neon-cyan: #00F0FF;
+            --royal-purple: #16072B;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: radial-gradient(circle at 50% 15%, #3b126b 0%, #190736 45%, #090214 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* קנבס הזיקוקים ברקע */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* אלומות אור של במת טלוויזיה */
+        .spotlight-left, .spotlight-right {
+            position: fixed;
+            top: -15%;
+            width: 45vw;
+            height: 120vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.28;
+            filter: blur(45px);
+            transform-origin: top center;
+        }
+
+        .spotlight-left {
+            left: -10%;
+            background: linear-gradient(180deg, rgba(0, 240, 255, 0.7) 0%, rgba(0, 240, 255, 0) 80%);
+            animation: swayLeft 7s ease-in-out infinite alternate;
+        }
+
+        .spotlight-right {
+            right: -10%;
+            background: linear-gradient(180deg, rgba(255, 42, 133, 0.75) 0%, rgba(255, 42, 133, 0) 80%);
+            animation: swayRight 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes swayLeft {
+            0% { transform: rotate(-18deg); }
+            100% { transform: rotate(12deg); }
+        }
+
+        @keyframes swayRight {
+            0% { transform: rotate(18deg); }
+            100% { transform: rotate(-12deg); }
+        }
+
+        /* כותרת ראשית עם אפקט זהב בוהק */
+        .title-gradient {
+            font-family: 'Rubik', 'Heebo', sans-serif;
+            background: linear-gradient(135deg, #FFF7AD 0%, #FFD700 35%, #FF8C00 70%, #FF2A85 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(255, 215, 0, 0.45));
+        }
+
+        /* כרטיס הזכוכית המרכזי */
+        .stage-card {
+            background: rgba(23, 9, 48, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.65),
+                0 0 40px rgba(255, 42, 133, 0.25),
+                inset 0 0 25px rgba(255, 215, 0, 0.12);
+        }
+
+        /* קוביות הטיימר */
+        .timer-box {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 1.5px solid rgba(0, 240, 255, 0.45);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.15);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .timer-box:hover {
+            transform: translateY(-4px);
+            border-color: #FFD700;
+        }
+
+        .digit-glow {
+            font-family: 'Rubik', sans-serif;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.75), 0 0 40px rgba(255, 42, 133, 0.5);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* אנימציית ריחוף לאייקונים מוזיקליים */
+        .float-slow {
+            animation: floatAnim 3.8s ease-in-out infinite;
+        }
+        .float-delayed {
+            animation: floatAnim 4.5s ease-in-out 1.2s infinite;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(6deg); }
+        }
+
+        /* כפתורים זוהרים */
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FF9900 100%);
+            color: #1A0536;
+            box-shadow: 0 8px 25px rgba(255, 180, 0, 0.45);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-gold:hover {
+            transform: scale(1.04);
+            box-shadow: 0 10px 32px rgba(255, 215, 0, 0.7);
+        }
+        .btn-gold:active {
+            transform: scale(0.97);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #FF2A85 0%, #8A2BE2 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.45);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-neon:hover {
+            transform: scale(1.04);
+            box-shadow: 0 10px 32px rgba(255, 42, 133, 0.7);
+        }
+        .btn-neon:active {
+            transform: scale(0.97);
+        }
+
+        /* הודעת טוסט להעתקה */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 select-none">
+
+    <!-- תאורת במה ברקע -->
+    <div class="spotlight-left"></div>
+    <div class="spotlight-right"></div>
+
+    <!-- קנבס לזיקוקים ונצנצים -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- תוכן מרכזי -->
+    <main class="relative z-10 w-full max-w-3xl mx-auto my-auto">
+        <div class="stage-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            
+            <!-- עיטורי כוכבים ותווים מרחפים בפינות -->
+            <div class="hidden sm:block absolute top-5 right-6 text-3xl float-slow" aria-hidden="true">🎵</div>
+            <div class="hidden sm:block absolute top-5 left-6 text-3xl float-delayed" aria-hidden="true">🌟</div>
+            <div class="hidden sm:block absolute bottom-5 right-8 text-2xl float-delayed" aria-hidden="true">✨</div>
+            <div class="hidden sm:block absolute bottom-5 left-8 text-2xl float-slow" aria-hidden="true">🎶</div>
+
+            <!-- תגית עליונה חגיגית -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-600/40 via-purple-600/40 to-cyan-500/40 border border-yellow-400/50 text-yellow-300 font-bold text-sm sm:text-base mb-5 shadow-lg">
+                <span>🎤</span>
+                <span>הופעת בכורה בטלוויזיה • הערב ב-21:30</span>
+                <span>🔥</span>
+            </div>
+
+            <!-- אייקון מיקרופון זוהר -->
+            <div class="flex justify-center mb-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-cyan-400 p-1 shadow-[0_0_35px_rgba(255,215,0,0.6)] float-slow">
+                    <div class="w-full h-full rounded-full bg-[#190736] flex items-center justify-center">
+                        <!-- איור מיקרופון וקטורי -->
+                        <svg class="w-11 h-11 sm:w-12 sm:h-12 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" fill="rgba(255, 215, 0, 0.25)"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" x2="12" y1="19" y2="22"/>
+                            <line x1="8" x2="16" y1="22" y2="22"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- הכותרת הראשית -->
+            <h1 class="title-gradient text-3xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tight mb-4">
+                יוסף שרף — הזמר האלוף מופיע בפעם הראשונה בכוכב הבא!
+            </h1>
+
+            <!-- כותרת משנה מרגשת -->
+            <p class="text-lg sm:text-2xl text-cyan-100 font-bold max-w-2xl mx-auto mb-8 leading-relaxed">
+                מתרגשים בטירוף! היום בשעה <span class="text-yellow-300 underline decoration-pink-500 decoration-2 underline-offset-4">21:30</span> כולנו מול המסכים מעודדים את יוסף! 🙌🌟
+            </p>
+
+            <!-- אזור הספירה לאחור -->
+            <div id="countdown-container" class="mb-8">
+                <div id="timer-grid" class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto" dir="ltr">
+                    <!-- שעות -->
+                    <div class="timer-box rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="hours" class="digit-glow text-4xl sm:text-6xl md:text-7xl font-black text-white">00</span>
+                        <span class="text-sm sm:text-lg font-extrabold text-yellow-300 mt-1 tracking-wide">שעות</span>
+                    </div>
+
+                    <!-- דקות -->
+                    <div class="timer-box rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="minutes" class="digit-glow text-4xl sm:text-6xl md:text-7xl font-black text-white">00</span>
+                        <span class="text-sm sm:text-lg font-extrabold text-pink-300 mt-1 tracking-wide">דקות</span>
+                    </div>
+
+                    <!-- שניות -->
+                    <div class="timer-box rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center">
+                        <span id="seconds" class="digit-glow text-4xl sm:text-6xl md:text-7xl font-black text-cyan-300">00</span>
+                        <span class="text-sm sm:text-lg font-extrabold text-cyan-200 mt-1 tracking-wide">שניות</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- הודעת חגיגה כשהזמן מגיע ל-00:00:00 -->
+            <div id="celebration-banner" class="hidden mb-8 p-6 rounded-2xl bg-gradient-to-r from-yellow-500/30 via-pink-500/30 to-cyan-500/30 border-2 border-yellow-300 animate-pulse">
+                <h2 class="text-2xl sm:text-4xl font-black text-yellow-300 mb-2">
+                    הרגע הגדול הגיע! יוסף שרף על הבמה של הכוכב הבא! 🎤🌟
+                </h2>
+                <p class="text-lg sm:text-xl text-white font-bold">
+                    כולנו מרימים לו! בהצלחה ענקית לאלוף שלנו! 👏🔥🎶
+                </p>
+            </div>
+
+            <!-- כפתורי פעולה ושיתוף -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2">
+                <button id="fireworks-btn" type="button" class="btn-neon w-full sm:w-auto px-6 py-3.5 rounded-2xl font-black text-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🎆</span>
+                    <span>הפעלת זיקוקים!</span>
+                </button>
+
+                <button id="share-btn" type="button" class="btn-gold w-full sm:w-auto px-6 py-3.5 rounded-2xl font-black text-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📲</span>
+                    <span>שתפו עם כולם</span>
+                </button>
+            </div>
+
+            <!-- טיפ קטן למשתמשים -->
+            <p class="text-xs sm:text-sm text-purple-200/80 mt-5 font-medium">
+                💡 לחצו בכל מקום על המסך כדי לשגר עוד זיקוקים לכבוד יוסף!
+            </p>
+        </div>
+    </main>
+
+    <!-- הודעת אישור העתקה צפה (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-4 bg-emerald-500 text-white font-bold px-6 py-3 rounded-full shadow-2xl flex items-center gap-2 text-sm sm:text-base">
+        <span>✅</span>
+        <span id="toast-text">הקישור הועתק! אפשר להדביק ולשתף בווטסאפ</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. הגדרת זמן היעד: הערב (29 בנובמבר 2026) בשעה 21:30 שעון ישראל
+        // ==========================================
+        const TARGET_DATE = new Date('2026-11-29T21:30:00+02:00').getTime();
+
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownContainer = document.getElementById('countdown-container');
+        const celebrationBanner = document.getElementById('celebration-banner');
+
+        let isCelebrationMode = false;
+
+        function padZero(num) {
+            return String(Math.max(0, num)).padStart(2, '0');
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const distance = TARGET_DATE - now;
+
+            if (distance <= 0) {
+                // הזמן הגיע!
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+
+                if (!isCelebrationMode) {
+                    isCelebrationMode = true;
+                    countdownContainer.classList.add('hidden');
+                    celebrationBanner.classList.remove('hidden');
+                    // מטח זיקוקים חגיגי במיוחד
+                    launchFireworksVolley(12);
+                }
+                return;
+            }
+
+            // חישוב שעות, דקות ושניות שנותרו
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            hoursEl.textContent = padZero(totalHours);
+            minutesEl.textContent = padZero(minutes);
+            secondsEl.textContent = padZero(seconds);
+        }
+
+        // הפעלה מיידית ועדכון כל שנייה
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ==========================================
+        // 2. מערכת זיקוקים ונצנצים צבעוניים (HTML5 Canvas)
+        // ==========================================
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // פלטת צבעים בוהקת וחגיגית
+        const COLORS = [
+            '#FFD700', // זהב
+            '#FF2A85', // ורוד ניאון
+            '#00F0FF', // תכלת ניאון
+            '#FF6B00', // כתום לוהט
+            '#ADFF2F', // ירוק ליים זוהר
+            '#E040FB', // סגול בוהק
+            '#FFFFFF'  // לבן נוצץ
+        ];
+
+        const rockets = [];
+        const particles = [];
+        const sparkles = [];
+
+        // יצירת נצנצים מרחפים עדינים ברקע
+        for (let i = 0; i < 45; i++) {
+            sparkles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 2.5 + 1,
+                speedY: -(Math.random() * 0.6 + 0.2),
+                alpha: Math.random(),
+                deltaAlpha: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+                color: COLORS[Math.floor(Math.random() * 3)]
+            });
+        }
+
+        class Rocket {
+            constructor(targetX, targetY) {
+                this.x = targetX !== undefined ? targetX + (Math.random() * 60 - 30) : Math.random() * (width * 0.8) + width * 0.1;
+                this.y = height;
+                this.targetX = targetX !== undefined ? targetX : this.x + (Math.random() * 120 - 60);
+                this.targetY = targetY !== undefined ? targetY : Math.random() * (height * 0.45) + height * 0.1;
+                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                
+                const angle = Math.atan2(this.targetY - this.y, this.targetX - this.x);
+                const speed = Math.random() * 4 + 9;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.trail = [];
+                this.exploded = false;
+            }
+
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 6) this.trail.shift();
+
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.12; // כבידה קלה
+
+                // בדיקה אם הגיע לגובה הפיצוץ
+                if (this.vy >= 0 || this.y <= this.targetY) {
+                    this.exploded = true;
+                    createExplosion(this.x, this.y, this.color);
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                if (this.trail.length > 0) {
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    for (let point of this.trail) {
+                        ctx.lineTo(point.x, point.y);
+                    }
+                }
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = Math.random() < 0.25 ? '#FFFFFF' : color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6.5 + 1.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.018 + 0.012;
+                this.size = Math.random() * 3 + 1.5;
+            }
+
+            update() {
+                this.vx *= 0.96;
+                this.vy *= 0.96;
+                this.vy += 0.08; // כבידה
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createExplosion(x, y, mainColor) {
+            const count = 55;
+            const secondaryColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+            for (let i = 0; i < count; i++) {
+                const chosenColor = i % 3 === 0 ? secondaryColor : mainColor;
+                particles.push(new Particle(x, y, chosenColor));
+            }
+        }
+
+        function launchFireworksVolley(count = 5) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    rockets.push(new Rocket());
+                }, i * 180);
+            }
+        }
+
+        // לולאת האנימציה של הזיקוקים
+        function animateFireworks() {
+            // ניקוי שקוף חלקי ליצירת שובל אור יפהפה
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+            ctx.fillRect(0, 0, width, height);
+            ctx.globalCompositeOperation = 'lighter';
+
+            // ציור נצנצי הרקע
+            for (let s of sparkles) {
+                s.y += s.speedY;
+                s.alpha += s.deltaAlpha;
+                if (s.alpha <= 0.1 || s.alpha >= 0.9) s.deltaAlpha *= -1;
+                if (s.y < 0) {
+                    s.y = height;
+                    s.x = Math.random() * width;
+                }
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha));
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // שיגור אוטומטי מדי פעם
+            const spawnChance = isCelebrationMode ? 0.09 : 0.032;
+            if (Math.random() < spawnChance) {
+                rockets.push(new Rocket());
+            }
+
+            // עדכון וציור טילים
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                rockets[i].update();
+                rockets[i].draw();
+                if (rockets[i].exploded) {
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // עדכון וציור ניצוצות פיצוץ
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        // התחלת האנימציה ומטח פתיחה חגיגי בטעינת העמוד
+        window.onload = function() {
+            animateFireworks();
+            launchFireworksVolley(4);
+        };
+
+        // לחיצה בכל מקום במסך משגרת זיקוק למיקום הלחיצה
+        document.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            rockets.push(new Rocket(e.clientX, e.clientY));
+        });
+
+        // כפתור הפעלת מטח זיקוקים
+        document.getElementById('fireworks-btn').addEventListener('click', () => {
+            launchFireworksVolley(7);
+        });
+
+        // ==========================================
+        // 3. שיתוף והעתקת קישור (מותאם לנייד ולדסקטופ)
+        // ==========================================
+        const toastEl = document.getElementById('toast');
+        const toastTextEl = document.getElementById('toast-text');
+        let toastTimeout;
+
+        function showToast(message) {
+            toastTextEl.textContent = message;
+            toastEl.classList.remove('opacity-0', 'translate-y-4');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        function copyTextFallback(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('הקישור הועתק! אפשר להדביק ולשתף בווטסאפ 🎉');
+            } catch (err) {
+                showToast('העתיקו את כתובת העמוד משורת הדפדפן 📲');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        document.getElementById('share-btn').addEventListener('click', async () => {
+            const shareTitle = 'יוסף שרף בכוכב הבא! 🌟🎤';
+            const shareText = 'יוסף שרף — הזמר האלוף מופיע בפעם הראשונה בכוכב הבא! הערב בשעה 21:30 כולנו מול המסכים! 🎉🔥';
+            const shareUrl = window.location.href;
+
+            // הפעלת זיקוקים גם בלחיצה על שיתוף
+            launchFireworksVolley(4);
+
+            // שימוש בתפריט השיתוף המובנה של הטלפון (ווטסאפ, טלגרם וכו') אם נתמך
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: shareText,
+                        url: shareUrl
+                    });
+                    return;
+                } catch (err) {
+                    // אם המשתמש ביטל שיתוף, לא מציגים שגיאה
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            // גיבוי להעתקת הקישור והטקסט ללוח
+            copyTextFallback(`${shareText}\n${shareUrl}`);
+        });
+    </script>
+</body>
+</html>
